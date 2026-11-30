@@ -245,5 +245,5 @@
     bottom: calc(5.25rem + env(safe-area-inset-bottom));
   }
   .agent-app--map .agent-map-screen { position: fixed; z-index: 200; inset: 0; width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
-  .agent-map-screen .fullscreen-map-panel__actions .map-close { display: grid; }
+  .agent-map-screen .fullscreen-map-panel__actions .map-close { display: none !important; }
 }

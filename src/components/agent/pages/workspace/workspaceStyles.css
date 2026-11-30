@@ -352,4 +352,13 @@
   .agent-communications-page.has-active-conversation .agent-thread-back { display:grid; }
   .agent-communications-layout .agent-thread-header { gap:.55rem; }
   .agent-communications-layout .agent-thread-header > div { flex-basis:calc(100% - 7rem); }
+  body.agent-conversation-open { overflow: hidden; }
+  body.agent-conversation-open .agent-header,
+  body.agent-conversation-open #agent-nav { display:none !important; }
+  body.agent-conversation-open .agent-communications-page.has-active-conversation { position:fixed; z-index:1500; inset:0; display:flex; width:100vw; height:100dvh; min-height:0; flex-direction:column; overflow:hidden; padding:0; margin:0; background:#fff; }
+  body.agent-conversation-open .agent-communications-page .agent-page-heading { display:none; }
+  body.agent-conversation-open .agent-communications-page .agent-communications-layout { display:flex; width:100%; height:100%; min-height:0; flex:1; gap:0; margin:0; }
+  body.agent-conversation-open .agent-communications-layout .agent-message-thread { width:100%; min-height:0; height:100%; flex:1; border:0; border-radius:0; box-shadow:none; }
+  body.agent-conversation-open .agent-communications-layout .agent-message-thread__conversation { min-height:0; flex:1; }
+  body.agent-conversation-open .agent-communications-layout .agent-message-thread > form { padding-bottom:max(.8rem,env(safe-area-inset-bottom)); }
 }
