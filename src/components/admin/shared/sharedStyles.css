@@ -219,10 +219,32 @@
 }
 .admin-notification-dialog__item:hover { background: #faf9fc; }
 .admin-notification-dialog__item strong { font-size: .88rem; }
-.admin-notification-dialog__item span { color: #6f6a7b; font-size: .78rem; line-height: 1.5; overflow-wrap: anywhere; }
-.admin-notification-dialog__queues { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding: .85rem .15rem 0; }
-.admin-notification-dialog__queues a { color: #493775; font-size: .75rem; font-weight: 700; }
-.admin-notification-dialog__empty { padding: 2rem .5rem; color: #716c80; text-align: center; }
+.admin-notification-dialog__item span { 
+    color: #6f6a7b; 
+    font-size: .78rem; 
+    line-height: 1.5; 
+    overflow-wrap: anywhere; 
+}
+
+.admin-notification-dialog__queues { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: .5rem 1rem; 
+    padding: .85rem .15rem 0; 
+}
+
+.admin-notification-dialog__queues a { 
+    color: #493775; 
+    font-size: .75rem; 
+    font-weight: 700; 
+}
+
+.admin-notification-dialog__empty { 
+    padding: 2rem .5rem; 
+    color: #716c80; 
+    text-align: center; 
+}
+
 .admin-notification-dialog__error { margin: .6rem 1.3rem 0; color: #a33f3f; font-size: .75rem; }
 .admin-notification-dialog a:focus-visible,
 .admin-notification-dialog button:focus-visible { outline: 2px solid #493775; outline-offset: -2px; }
@@ -238,11 +260,13 @@
 }
 
 @media (max-width: 360px) {
-    body .admin-layout #admin-nav .admin-nav-panel .admin-nav-item {
+    body .admin-layout #admin-nav .admin-nav-panel .admin-nav-item,
+    body #admin-nav.admin-nav--viewport .admin-nav-panel .admin-nav-item {
         min-height: 3.8rem !important;
         max-height: none !important;
     }
-    body .admin-layout #admin-nav .admin-nav-panel .admin-nav-item__label {
+    body .admin-layout #admin-nav .admin-nav-panel .admin-nav-item__label,
+    body #admin-nav.admin-nav--viewport .admin-nav-panel .admin-nav-item__label {
         white-space: normal !important;
         line-height: 1.1 !important;
     }
@@ -257,6 +281,18 @@
 .admin-page-content {
     min-width: 0;
     padding-bottom: 6rem;
+}
+
+@media (max-width: 1023px) {
+    .admin-layout.admin-container,
+    .admin-layout.listing-container,
+    .admin-layout.agent-container,
+    .admin-layout.agent-details-container,
+    .admin-layout.listing-details-container {
+        padding: .75rem .75rem calc(5.25rem + env(safe-area-inset-bottom));
+    }
+
+    .admin-layout .admin-page-content { padding-bottom: 0; }
 }
 
 #admin-nav {
@@ -415,6 +451,9 @@
 }
 
 @media (min-width: 1024px) and (max-width: 1250px) {
+    .admin-layout .agent-details-grid,
+    .admin-layout .listing-details-grid { grid-template-columns: 1fr; }
+
     .admin-page-content #admin-reviews-container {
         grid-template-columns: 1fr;
     }
@@ -1000,6 +1039,7 @@
     border-radius: .6rem;
     color: #526077;
     font-size: .8rem;
+    overflow-wrap: anywhere;
 }
 
 .listing-agent-submission {

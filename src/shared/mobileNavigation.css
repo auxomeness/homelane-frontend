@@ -3,7 +3,8 @@
    height declarations that caused the bar to drift or grow over page content. */
 @media (max-width: 1023px) {
   body .agent-app #agent-nav,
-  body .admin-layout #admin-nav {
+  body .admin-layout #admin-nav,
+  body #admin-nav.admin-nav--viewport {
     position: fixed !important;
     z-index: 1200 !important;
     inset: auto 0 0 !important;
@@ -63,7 +64,8 @@
   }
 
   body .agent-app #agent-nav .agent-nav-mobile .agent-nav-item,
-  body .admin-layout #admin-nav .admin-nav-item {
+  body .admin-layout #admin-nav .admin-nav-item,
+  body #admin-nav.admin-nav--viewport .admin-nav-item {
     display: grid !important;
     width: auto !important;
     min-width: 0 !important;
@@ -84,7 +86,8 @@
   }
 
   body .agent-app #agent-nav .agent-nav-mobile .agent-nav-item__label,
-  body .admin-layout #admin-nav .admin-nav-item__label {
+  body .admin-layout #admin-nav .admin-nav-item__label,
+  body #admin-nav.admin-nav--viewport .admin-nav-item__label {
     display: block !important;
     font-size: .66rem !important;
     font-weight: 650 !important;
@@ -93,7 +96,8 @@
   }
 
   body .agent-app #agent-nav .agent-nav-mobile .agent-nav-item.is-active,
-  body .admin-layout #admin-nav .admin-nav-item.is-active {
+  body .admin-layout #admin-nav .admin-nav-item.is-active,
+  body #admin-nav.admin-nav--viewport .admin-nav-item.is-active {
     background: linear-gradient(135deg,#30245e,#51438c) !important;
     color: #fff !important;
   }
@@ -104,6 +108,16 @@
 
   .admin-layout {
     padding-bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+
+  body #admin-nav.admin-nav--viewport { font-family: 'Plus Jakarta Sans', sans-serif; }
+  body #admin-nav.admin-nav--viewport .admin-nav-title { display: none; }
+  body #admin-nav.admin-nav--viewport .admin-nav-panel {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-around;
+    gap: .25rem;
   }
 
   /* Keep the agent's map results clear of the now edge-to-edge navigation. */

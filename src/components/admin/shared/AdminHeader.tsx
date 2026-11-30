@@ -177,7 +177,15 @@ export default function AdminHeader() {
                     if (event.target === event.currentTarget) 
                     closeNotifications(); }}>
 
-            <section ref={notificationDialog} className="admin-notification-dialog" style={{ top: notificationPosition.top, right: notificationPosition.right, maxHeight: `calc(100dvh - ${notificationPosition.top}px - 24px)` }} role="dialog" aria-modal="true" aria-labelledby="admin-notification-title" tabIndex={-1} onPointerDown={(event) => event.stopPropagation()}>
+            <section 
+                ref={notificationDialog} 
+                className="admin-notification-dialog" 
+                style={{ top: notificationPosition.top, right: notificationPosition.right, maxHeight: `calc(100dvh - ${notificationPosition.top}px - 24px)` }} 
+                role="dialog" aria-modal="true" 
+                aria-labelledby="admin-notification-title" 
+                tabIndex={-1} 
+                onPointerDown={(event) => event.stopPropagation()}>
+                
                 <header>
                     <div>
                         <span className="admin-notification-dialog__eyebrow">ADMIN WORKSPACE</span>
@@ -192,17 +200,28 @@ export default function AdminHeader() {
                 </header>
                 
                 {error && <p role="alert" className="admin-notification-dialog__error">{error}</p>}
+
                 <div className="admin-notification-dialog__list">
                     {loading && !dashboard && <p className="admin-notification-dialog__empty">Loading notifications…</p>}
                    
                     {dashboard && (recent.length ? <>
                         <p className="admin-notification-dialog__summary">{pendingCount} pending {pendingCount === 1 ? 'request' : 'requests'}</p>
                         {
-                        recent.map((item) => <Link className="admin-notification-dialog__item" key={item.id} to={item.path} onClick={closeNotifications}><strong>{item.title}</strong><span>{item.detail}</span></Link>)}
+                        recent.map((item) => 
+                        <Link 
+                            className="admin-notification-dialog__item" 
+                            key={item.id} 
+                            to={item.path} 
+                            onClick={closeNotifications}>
+                                <strong>{item.title}</strong>
+                                <span>{item.detail}</span>
+                        </Link>)}
+
                         <div className="admin-notification-dialog__queues">
                             <Link to="/admin/agent-reviews" onClick={closeNotifications}>View agent requests</Link>
                             <Link to="/admin/listing-reviews?status=pending" onClick={closeNotifications}>View listing requests</Link>
                         </div>
+                        
                     </> : <p className="admin-notification-dialog__empty">You’re all caught up.</p>)}
                 </div>
             </section>

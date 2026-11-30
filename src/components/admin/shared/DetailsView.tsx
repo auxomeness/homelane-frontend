@@ -64,12 +64,23 @@ export function AdminAgentDetails() {
         <AdminHeader />
         <AdminNavigation />
         <div className="admin-page-content agent-details-body">
-            <Link className="details-back" to="/admin/agent-reviews"><ArrowLeft size={16} /><span>Back to agent reviews</span></Link>
-            <header className="agent-details-header"><h1>Agent application</h1><p>Check the applicant profile, license, and certificate before deciding.</p></header>
+            <Link className="details-back" to="/admin/agent-reviews">
+                <ArrowLeft size={16} />
+                <span>Back to agent reviews</span>
+            </Link>
+
+            <header className="agent-details-header">
+                <h1>Agent application</h1>
+                <p>Check the applicant profile, license, and certificate before deciding.</p>
+            </header>
+
             {error && <p className="account-login-error" role="alert">{error}</p>}
+
             {message && <p className="agent-review-result" role="status">{message}</p>}
+
             {loading ? <p className="agent-details-empty" role="status">Loading application...</p> :
               !application ? error ? null : <p className="agent-details-empty">Application not found.</p> : <>
+                
                 <section className="agent-content">
                     <div className="agent-summary-identity">
                         <div className="agent-profile">{initials}</div>
@@ -101,20 +112,37 @@ export function AdminAgentDetails() {
                             <button type="button" className="agent-certificate-button" disabled={!application.hasCertificate} onClick={download}>Download certificate</button>
                         </section>
                     </div>
+
                     <div className="agent-details-side">
+
                         <section className="agent-details-card">
                             <h2>Feedback</h2>
                             {application.status === 'pending' ?
                                 <><label htmlFor="agent-feedback">Reason for rejection, or optional approval note</label>
-                                <textarea id="agent-feedback" value={feedback} maxLength={1000} onChange={(event) => setFeedback(event.target.value)} placeholder="Explain any concerns for the applicant" /></> :
+                                <textarea 
+                                    id="agent-feedback" 
+                                    value={feedback} 
+                                    maxLength={1000} 
+                                    onChange={(event) => setFeedback(event.target.value)} 
+                                    placeholder="Explain any concerns for the applicant" />
+                            </> :
                                 <p>{application.feedback || 'No feedback recorded.'}</p>}
                         </section>
+
                         <section className="agent-details-card">
                             <h2>Record decision</h2>
                             <p>{application.status === 'pending' ? 'Approval creates the agent login account using the applicant password.' : 'This application has already been reviewed.'}</p>
                             <div className="agent-decision-actions">
-                                <button type="button" className="agent-decision-reject" disabled={application.status !== 'pending' || saving} onClick={() => decide('rejected')}>Reject</button>
-                                <button type="button" className="agent-decision-approve" disabled={application.status !== 'pending' || saving} onClick={() => decide('approved')}>Approve</button>
+                                <button 
+                                    type="button" 
+                                    className="agent-decision-reject" 
+                                    disabled={application.status !== 'pending' || saving} 
+                                    onClick={() => decide('rejected')}>Reject</button>
+                                <button 
+                                    type="button" 
+                                    className="agent-decision-approve" 
+                                    disabled={application.status !== 'pending' || saving} 
+                                    onClick={() => decide('approved')}>Approve</button>
                             </div>
                         </section>
                     </div>
