@@ -31,6 +31,12 @@ export default function AgentHeader() {
     return [...groups.values()];
   }, [notifications]);
 
+  useEffect(() => {
+    const closeAccountPopover = () => setPanel((current) => current === 'profile' ? null : current);
+    window.addEventListener('homelane:close-account-popover', closeAccountPopover);
+    return () => window.removeEventListener('homelane:close-account-popover', closeAccountPopover);
+  }, []);
+
   const positionNotifications = () => {
     const trigger = notificationTrigger.current;
     if (!trigger) return;
@@ -108,8 +114,10 @@ export default function AgentHeader() {
             </button>
             {panel === 'profile' && (
               <section className="agent-header__popover" aria-label="Agent profile menu">
-                <h3>{profile.name}</h3>
-                <p>{profile.credential} · {profile.city}</p>
+                <div className="agent-header__profile-summary">
+                  <span className="agent-header__profile-avatar" aria-hidden="true"><CircleUser size={20} /></span>
+                  <div><h3>{profile.name || 'Agent account'}</h3><p>{[profile.credential, profile.city].filter(Boolean).join(' · ')}</p></div>
+                </div>
                 <button type="button" onClick={() => { setPanel(null); navigate('/agent/profile'); }}>Edit profile</button>
                 <button type="button" onClick={() => { setStaffToken(null); window.dispatchEvent(new Event('homelane:session-expired')); navigate('/agent/dashboard'); }}><LogOut size={15} /> Sign out</button>
               </section>

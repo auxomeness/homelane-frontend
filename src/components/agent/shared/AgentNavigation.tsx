@@ -45,7 +45,7 @@ export default function AgentNavigation({ screen, onNavigate }: AgentNavigationP
   const renderItem = ({ label, screen: itemScreen, icon: Icon }: (typeof navItems)[number], mobile = false) => (
     <button
       type="button"
-      className={`agent-nav-item${screen === itemScreen ? ' is-active' : ''}`}
+      className={`agent-nav-item${screen === itemScreen && !(mobile && moreOpen && primaryScreens.includes(itemScreen)) ? ' is-active' : ''}`}
       aria-label={label}
       aria-current={screen === itemScreen ? 'page' : undefined}
       key={`${mobile ? 'mobile-' : ''}${itemScreen}`}
@@ -67,7 +67,7 @@ export default function AgentNavigation({ screen, onNavigate }: AgentNavigationP
       </div>
       <div className="agent-nav-mobile" aria-label="Primary pages">
         {navItems.slice(0, 3).map((item) => renderItem(item, true))}
-        <button type="button" className={`agent-nav-item agent-nav-more${moreOpen || (screen !== null && !primaryScreens.includes(screen)) ? ' is-active' : ''}`} aria-expanded={moreOpen} aria-controls="agent-nav-drawer" onClick={() => setMoreOpen((open) => !open)}>
+        <button type="button" className={`agent-nav-item agent-nav-more${moreOpen || (screen !== null && !primaryScreens.includes(screen)) ? ' is-active' : ''}`} aria-expanded={moreOpen} aria-controls="agent-nav-drawer" onClick={() => setMoreOpen((open) => { if (!open) window.dispatchEvent(new Event('homelane:close-account-popover')); return !open; })}>
           {moreOpen ? <X className="agent-nav-item__icon" size={22} aria-hidden="true" /> : <Menu className="agent-nav-item__icon" size={22} aria-hidden="true" />}
           <span className="agent-nav-item__label">More</span>
         </button>
@@ -76,7 +76,7 @@ export default function AgentNavigation({ screen, onNavigate }: AgentNavigationP
         <button type="button" className="agent-nav-backdrop" aria-label="Close page menu" onClick={() => setMoreOpen(false)} />
         <div className="agent-nav-drawer" id="agent-nav-drawer" aria-label="All workspace pages">
           <div className="agent-nav-drawer__heading"><span>All pages</span><button type="button" aria-label="Close page menu" onClick={() => setMoreOpen(false)}><X size={20} /></button></div>
-          {navItems.map((item) => renderItem(item, true))}
+          {navItems.filter((item) => !primaryScreens.includes(item.screen)).map((item) => renderItem(item, true))}
         </div>
       </>, document.body)}
     </nav>
