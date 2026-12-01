@@ -12,7 +12,7 @@ const normalizeSearch = (value: string) => value.toLowerCase().replace(/[₱,]/g
 
 export default function GuestSaved() {
   const navigate = useNavigate();
-  const [ids, setIds] = useState(getGuestSavedIds);
+  const [ids] = useState(getGuestSavedIds);
   const [listings, setListings] = useState<PropertyListing[]>([]);
   const [query, setQuery] = useState('');
   const [propertyType, setPropertyType] = useState('all');
