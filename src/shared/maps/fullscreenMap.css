@@ -25,20 +25,6 @@
 .property-list-card small { color: #625d6b; font-size: .78rem; }
 .property-list-card .property-list-card__facts { color: #514178; font-weight: 700; }
 .property-list-card button { min-height: 40px; margin-top: 4px; border: 0; border-radius: 10px; background: #241d4d; color: white; font: inherit; font-weight: 700; cursor: pointer; }
-.property-list-page--guest-saved .guest-saved-home-photo { display: block; text-decoration: none; }
-.property-list-page--guest-saved .guest-saved-home-title { display: inline-block; color: #241d4d; text-decoration: none; }
-.property-list-page--guest-saved .guest-saved-home-title:hover { text-decoration: underline; text-underline-offset: 3px; }
-.property-list-page--guest-saved .guest-saved-home-photo:focus-visible,
-.property-list-page--guest-saved .guest-saved-home-title:focus-visible { outline: 3px solid #8b78c2; outline-offset: 2px; border-radius: 4px; }
-.property-list-page--guest-saved .guest-saved-actions { display: grid; grid-template-columns: 1.15fr 1fr .75fr; gap: 6px; margin-top: 4px; }
-.property-list-page--guest-saved .guest-saved-actions button,
-.property-list-page--guest-saved .guest-saved-actions a { display: inline-flex; min-width: 0; min-height: 38px; align-items: center; justify-content: center; margin: 0; padding: 0 8px; border: 1px solid #d9d4e6; border-radius: 9px; background: #fff; color: #241d4d; font: inherit; font-size: .76rem; font-weight: 700; line-height: 1.15; text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.property-list-page--guest-saved .guest-saved-actions button:hover,
-.property-list-page--guest-saved .guest-saved-actions a:hover { background: #f3f0f8; }
-.property-list-page--guest-saved .guest-saved-actions .guest-saved-actions__details { border-color: #241d4d; background: #241d4d; color: #fff; }
-.property-list-page--guest-saved .guest-saved-actions .guest-saved-actions__details:hover { background: #3a2f78; }
-.property-list-page--guest-saved .guest-saved-actions .guest-saved-actions__remove { border-color: #ead5db; color: #8a394e; }
-.property-list-page--guest-saved .guest-saved-actions .guest-saved-actions__remove:hover { background: #fff2f4; }
 .map-empty,.map-error { padding: 22px; color: #77717e; text-align: center; }
 .map-error { color: #8a4936; }
 .map-error p { margin: 0 0 12px; }
