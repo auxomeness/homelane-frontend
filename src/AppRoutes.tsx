@@ -11,19 +11,19 @@ import AgentAddListing from "./pages/agent/add-listing/AgentAddListing";
 import AgentListingDetails from "./pages/agent/listing-details/AgentListingDetails";
 import AgentWorkspacePage from "./pages/agent/workspace/AgentWorkspacePage";
 import DiscoveryApp, { DiscoveryIndexRedirect } from "./components/discovery/DiscoveryApp";
-import Messages from "./components/discovery/pages/Messages";
-import Notifications from "./components/discovery/pages/Notifications";
-import Viewings from "./components/discovery/pages/Viewings";
+import Messages from "./pages/discovery/Messages";
+import Notifications from "./pages/discovery/Notifications";
+import Viewings from "./pages/discovery/Viewings";
 import PropertyMapPage from "./shared/maps/PropertyMapPage";
 import RoleGate from "./shared/maps/RoleGate";
 import RoleMapPage from "./shared/maps/RoleMapPage";
 import AgentApplicationPage from "./shared/agents/AgentApplicationPage";
 import { AdminAgentDetails, AdminListingDetails } from "./components/admin/shared/DetailsView";
 import AuthLogin from "./auth/AuthLogin";
-import BuyerProfile from "./components/discovery/pages/Profile";
-import DiscoveryHome from "./components/discovery/pages/Home";
-import GuestSaved from "./components/discovery/pages/GuestSaved";
-import PropertyDetails from "./components/discovery/pages/PropertyDetails";
+import BuyerProfile from "./pages/discovery/Profile";
+import DiscoveryHome from "./pages/discovery/Home";
+import GuestSaved from "./pages/discovery/GuestSaved";
+import PropertyDetails from "./pages/discovery/PropertyDetails";
 
 const AppRoutes = createBrowserRouter([
   {

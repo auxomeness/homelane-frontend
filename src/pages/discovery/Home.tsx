@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { ArrowUpRight, Bath, BedDouble, MapPin, Maximize2 } from 'lucide-react';
-import { getPublicListings, type PropertyListing } from '../../../shared/maps/listingsApi.js';
-import StateMessage from '../shared/StateMessage.js';
+import { getPublicListings, type PropertyListing } from '../../shared/maps/listingsApi.js';
+import StateMessage from '../../components/discovery/shared/StateMessage.js';
 
 export default function Home() {
   const [listings, setListings] = useState<PropertyListing[]>([]); const [loading, setLoading] = useState(true); const [error, setError] = useState('');

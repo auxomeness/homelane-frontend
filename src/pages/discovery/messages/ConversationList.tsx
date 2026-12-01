@@ -1,5 +1,5 @@
-import type { Conversation, Property } from '../../types.js';
-import { getProperty } from '../../utils.js';
+import type { Conversation, Property } from '../../../components/discovery/types.js';
+import { getProperty } from '../../../components/discovery/utils.js';
 
 interface ConversationListProps {
   conversations: Conversation[];
