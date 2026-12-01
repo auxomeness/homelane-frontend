@@ -127,7 +127,6 @@ export default function AdminHeader() {
             <Link className="admin-header__brand" to="/admin" aria-label="Homelane admin workspace">
                 <img src="/logo/Purple%20House%20Path%20Logo%20Icon.png" alt="" />
                 <span>homelane</span>
-                <small>ADMIN WORKSPACE</small>
             </Link>
             <div className="right-header">
                 <span className="header-role">Admin</span>

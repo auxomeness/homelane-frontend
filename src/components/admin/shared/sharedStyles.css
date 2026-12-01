@@ -47,16 +47,6 @@
     object-fit: contain;
 }
 
-.admin-header__brand small {
-    padding-left: .7rem;
-    margin-left: .85rem;
-    border-left: 1px solid #e8e5ed;
-    color: #77718b;
-    font-size: .67rem;
-    font-weight: 600;
-    letter-spacing: .09em;
-}
-
 .right-header {
     display: flex;
     align-items: center;
