@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { Bath, BedDouble, Home, MapPin, Maximize2, Search } from 'lucide-react';
-import { getPublicListings, type PropertyListing } from '../../../shared/maps/listingsApi.js';
-import PriceRangeSelect from '../../../shared/maps/PriceRangeSelect.js';
-import { getBuyerToken } from '../buyerApi.js';
-import { getGuestSavedIds } from '../guestSaved.js';
-import '../../../shared/maps/fullscreenMap.css';
-import '../../../shared/maps/visitor.css';
+import { getPublicListings, type PropertyListing } from '../../shared/maps/listingsApi.js';
+import PriceRangeSelect from '../../shared/maps/PriceRangeSelect.js';
+import { getBuyerToken } from '../../components/discovery/buyerApi.js';
+import { getGuestSavedIds } from '../../components/discovery/guestSaved.js';
+import '../../shared/maps/fullscreenMap.css';
+import '../../shared/maps/visitor.css';
 
 const normalizeSearch = (value: string) => value.toLowerCase().replace(/[₱,]/g, ' ').replace(/\s+/g, ' ').trim();
 
