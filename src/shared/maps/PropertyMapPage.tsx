@@ -6,7 +6,7 @@ import PropertyMap, { normalizeRadiusKm } from './PropertyMap.js';
 import PriceRangeSelect from './PriceRangeSelect.js';
 import './fullscreenMap.css';
 import './visitor.css';
-import { bookBuyerAppointment, createBuyerInquiry, getBuyerSlots, getBuyerToken, getSavedListings, saveListing, unsaveListing, type ViewingSlot } from '../../discovery/buyerApi.js';
+import { bookBuyerAppointment, createBuyerInquiry, getBuyerSlots, getBuyerToken, getSavedListings, saveListing, unsaveListing, type ViewingSlot } from '../../components/discovery/buyerApi.js';
 
 export type BrowserRole = 'visitor' | 'buyer';
 interface Props {
