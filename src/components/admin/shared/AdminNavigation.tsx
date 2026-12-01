@@ -1,5 +1,7 @@
 import { LayoutDashboard, ListChecks, Map, UserRoundCheck, type LucideIcon } from 'lucide-react';
 import { NavLink } from 'react-router';
+import { createPortal } from 'react-dom';
+import useMobileNavPortal from '../../../shared/useMobileNavPortal.js';
 import './sharedStyles.css';
 
 const navItems: { label: string; path: string; icon: LucideIcon; end?: boolean }[] = [
@@ -10,8 +12,9 @@ const navItems: { label: string; path: string; icon: LucideIcon; end?: boolean }
 ];
 
 export default function AdminNavigation() {
-  return (
-    <nav id="admin-nav" aria-label="Admin workspace">
+  const usePortal = useMobileNavPortal();
+  const navigation = (
+    <nav id="admin-nav" className={usePortal ? 'admin-nav--viewport' : undefined} aria-label="Admin workspace">
       <div className="admin-nav-title"><h3>Workspace</h3></div>
       <div className="admin-nav-panel">
         {navItems.map(({ label, path, icon: Icon, end }) => (
@@ -30,4 +33,5 @@ export default function AdminNavigation() {
       </div>
     </nav>
   );
+  return usePortal ? createPortal(navigation, document.body) : navigation;
 }

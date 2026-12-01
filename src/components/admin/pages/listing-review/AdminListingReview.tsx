@@ -52,20 +52,39 @@ export default function AdminListingReview() {
     <AdminHeader />
     <AdminNavigation />
     <main className="admin-page-content">
-      <div id="listing-header"><h1>Listing reviews</h1>
-      <p>Review property details and verify exact map pins.</p>
+      <div id="listing-header">
+        <h1>Listing reviews</h1>
+        <p>Review property details and verify exact map pins.</p>
       </div>
 
       <div className="listing-review-actions">
         <Link to={'/admin/map' + (params.size ? '?' + params : '')}>Map</Link>
         <Link className="listing-review-actions__primary" to="/admin/add-listing">+ Add listing</Link>
       </div>
+
       <div className="listing-filter">
-        <label>Status <select value={queueStatus} onChange={(event) => updateFilter('status', event.target.value)}>
-          <option value="all">All</option><option value="pending">Pending</option><option value="active">Active</option>
-          <option value="rejected">Rejected</option><option value="draft">Draft</option>
-        </select></label>
-        <label>Search <input value={searchQuery} maxLength={100} onChange={(event) => updateFilter('q', event.target.value)} placeholder="Title or location" /></label>
+        <label>
+          Status 
+          <select 
+            value={queueStatus} 
+            onChange={(event) => updateFilter('status', event.target.value)}>
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="active">Active</option>
+          <option value="rejected">Rejected</option>
+          <option value="draft">Draft</option>
+          </select>
+        </label>
+
+        <label>
+          Search 
+          <input 
+            value={searchQuery} 
+            maxLength={100} 
+            onChange={(event) => updateFilter('q', event.target.value)} 
+            placeholder="Title or location" />
+        </label>
+      
       </div>
       {message && <p className="listing-review-result" role="status">{message}</p>}
 
@@ -77,15 +96,26 @@ export default function AdminListingReview() {
         </header>
 
         <header className="review-grid-container-labels"><span>Listing</span>
-        <span>Location</span>
-        <span>Price</span>
-        <span>Status</span></header>
+          <span>Location</span>
+          <span>Price</span>
+          <span>Status</span>
+        </header>
+
         {loading ? <p className="review-empty" role="status">Loading listings…</p> : error ? null :
-          queue?.listings.length ? queue.listings.map((listing) => <ListReviewGrid
-            key={listing.id} id={listing.id} image={listing.photos[0] ?? ''} title={listing.title}
-            location={listing.location} intPrice={listing.price} status={listing.status}
-          />) : <p className="review-empty">No listings match these filters.</p>}
+          queue?.listings.length ? queue.listings.map((listing) => 
+          <ListReviewGrid
+            key={listing.id} 
+            id={listing.id} 
+            image={listing.photos[0] ?? ''} 
+            title={listing.title}
+            location={listing.location} 
+            intPrice={listing.price} 
+            status={listing.status}
+          />) : 
+          <p className="review-empty">No listings match these filters.</p>}
+
         {queue && pageCount > 1 && <nav className="listing-queue-pages" aria-label="Listing pages">
+          
           <button type="button" disabled={page <= 1} onClick={() => updatePage(String(page - 1))}>Previous</button>
           <span>Page {page} of {pageCount}</span>
           <button type="button" disabled={page >= pageCount} onClick={() => updatePage(String(page + 1))}>Next</button>

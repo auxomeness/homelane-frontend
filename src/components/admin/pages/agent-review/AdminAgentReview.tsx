@@ -46,6 +46,7 @@ export default function AdminAgentReview() {
     const data = new FormData(form);
     const certificate = data.get('certificate');
     const password = String(data.get('password') ?? '');
+
     if (!(certificate instanceof File) || !certificate.size || certificate.size > 5 * 1024 * 1024 ||
       !['application/pdf', 'image/jpeg', 'image/png', 'image/webp'].includes(certificate.type)) {
       setFormError('Attach a PDF, JPEG, PNG, or WebP certificate up to 5 MB.');
@@ -88,9 +89,14 @@ export default function AdminAgentReview() {
     <AdminHeader />
     <AdminNavigation />
     <div className="admin-page-content">
-      <header id="agent-header"><h1>Agent reviews</h1><p>Manage and review agent applications</p></header>
+      <header id="agent-header">
+        <h1>Agent reviews</h1>
+        <p>Manage and review agent applications</p>
+      </header>
+
       <div className="agent-filter">
         <CategoryFilter selectedCategory={selectedCategory} onCategoryChange={(value) => { setSelectedCategory(value); setPage(1); }} />
+
         <div className="agent-filter__actions">
           <SearchFilter searchQuery={searchQuery} onSearchChange={(value) => { setSearchQuery(value); setPage(1); }} placeholder="agents" />
           <button type="button" className="agent-filter__add" onClick={() => { setFormError(''); dialogRef.current?.showModal(); }}>+ Add agent</button>
@@ -98,7 +104,9 @@ export default function AdminAgentReview() {
       </div>
 
       {message && <p className="agent-review-result" role="status">{message}</p>}
+
       {error && <p className="account-login-error" role="alert">{error} <button type="button" onClick={() => setRefreshKey((value) => value + 1)}>Retry</button></p>}
+
       <section className="review-grid-container">
         <header className="review-grid-container-header"><h2>Review queue</h2>
         <span>{result ? `${result.total} submissions` : loading ? 'Loading…' : 'Unavailable'}</span>
@@ -118,9 +126,12 @@ export default function AdminAgentReview() {
               name={application.fullName} location={application.city}
               submission={new Date(application.createdAt).toLocaleDateString('en-PH')}
               status={application.status} />
+
           ) : <p className="review-empty">No applications match your filters.</p>}
+
         {result && totalPages > 1 && <nav className="agent-application-pages" aria-label="Application pages">
           <button type="button" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
+
           <span>Page {page} of {totalPages}</span>
           <button type="button" disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</button>
         </nav>}
@@ -131,6 +142,7 @@ export default function AdminAgentReview() {
           <div><h2>Add agent</h2><p>Enter the agent profile and license details required for review.</p></div>
           <button type="button" onClick={() => dialogRef.current?.close()}>Close</button>
         </header>
+
         <form onSubmit={addAgent}>
           <fieldset className="admin-agent-dialog__section">
             <legend>Agent details</legend>
@@ -141,16 +153,36 @@ export default function AdminAgentReview() {
               <label>City<input name="city" minLength={2} maxLength={100} autoComplete="address-level2" required /></label>
             </div>
           </fieldset>
+
           <fieldset className="admin-agent-dialog__section">
             <legend>License and account</legend>
             <div className="admin-agent-dialog__fields">
               <label>License number<input name="licenseNumber" minLength={3} maxLength={60} required /></label>
               <label>License expiry<input name="licenseExpiry" type="date" min={new Date().toISOString().slice(0, 10)} required /></label>
-              <label className="admin-agent-dialog__wide">License certificate <span>PDF or image, up to 5 MB</span><input name="certificate" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" required /></label>
-              <label className="admin-agent-dialog__wide">Agent password <span>Used to sign in after approval; at least 12 characters</span><input name="password" type="password" minLength={12} maxLength={72} autoComplete="new-password" required /></label>
+              <label className="admin-agent-dialog__wide">License certificate 
+                <span>PDF or image, up to 5 MB</span>
+                <input 
+                  name="certificate" 
+                  type="file" 
+                  accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" 
+                  required />
+              </label>
+
+              <label className="admin-agent-dialog__wide">Agent password 
+                <span>Used to sign in after approval; at least 12 characters</span>
+                <input 
+                  name="password" 
+                  type="password" 
+                  minLength={12} 
+                  maxLength={72} 
+                  autoComplete="new-password" 
+                  required />
+              </label>
             </div>
           </fieldset>
+          
           {formError && <p className="admin-agent-dialog__error" role="alert">{formError}</p>}
+          
           <footer className="admin-agent-dialog__footer">
             <span>The application will be added with pending status.</span>
             <button type="submit" disabled={saving}>{saving ? 'Adding agent…' : 'Add agent'}</button>

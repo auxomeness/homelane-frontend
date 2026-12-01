@@ -35,11 +35,21 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="admin-stat">
-                    <StatCard label={'Pending agent reviews'} value={dashboard?.counts.pendingAgentApplications ?? (error ? '—' : '…')} href={'agent-reviews'} icon={User}/>
-                    <StatCard label={'Pending listing reviews'} value={dashboard?.counts.pendingListings ?? (error ? '—' : '…')} href={'listing-reviews?status=pending'} icon={ListCheck}/>
+                    <StatCard 
+                        label={'Pending agent reviews'} 
+                        value={dashboard?.counts.pendingAgentApplications ?? (error ? '—' : '…')} 
+                        href={'agent-reviews'} 
+                        icon={User}/>
+
+                    <StatCard 
+                        label={'Pending listing reviews'} 
+                        value={dashboard?.counts.pendingListings ?? (error ? '—' : '…')} 
+                        href={'listing-reviews?status=pending'} 
+                        icon={ListCheck}/>
                 </div>
 
                 {error && <p className="review-empty" role="alert">{error}</p>}
+                
                 <article id='admin-reviews-container'>
                     <section className='admin-reviews'>
                         <div>
