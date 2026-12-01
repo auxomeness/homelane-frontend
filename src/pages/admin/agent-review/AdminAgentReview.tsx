@@ -4,7 +4,7 @@ import AdminNavigation from '../../../components/admin/shared/AdminNavigation';
 import CategoryFilter from '../../../components/CategoryFilter';
 import SearchFilter from '../../../components/SearchFIlter';
 import { AgentReviewGrid } from '../../../components/admin/shared/ReviewGrid';
-import { addAgentApplication, getAgentApplicationsPage, type AgentApplicationPage } from '../../../shared/agents/agentsApi.js';
+import { addAgentApplication, getAgentApplicationsPage, type AgentApplicationPage } from '../../../shared/agent/agentsApi.js';
 import type { CategoryStatus } from '../../../components/admin/libs/listData';
 import './adminAgentReviewStyles.css';
 

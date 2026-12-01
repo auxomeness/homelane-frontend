@@ -2,7 +2,7 @@ import { ArrowLeft, House } from "lucide-react";
 import { useEffect, useState } from "react";
 import { getAdminListing, reviewListing, type AdminListing, type ListingStatus } from "../../../shared/maps/listingsApi.js";
 import { Link, useParams } from "react-router";
-import { decideAgentApplication, downloadAgentCertificate, getAgentApplication, type AgentApplication } from "../../../shared/agents/agentsApi.js";
+import { decideAgentApplication, downloadAgentCertificate, getAgentApplication, type AgentApplication } from "../../../shared/agent/agentsApi.js";
 import AdminHeader from "./AdminHeader";
 import AdminNavigation from "./AdminNavigation";
 

@@ -17,7 +17,7 @@ import Viewings from "./pages/discovery/Viewings";
 import PropertyMapPage from "./shared/maps/PropertyMapPage";
 import RoleGate from "./shared/maps/RoleGate";
 import RoleMapPage from "./shared/maps/RoleMapPage";
-import AgentApplicationPage from "./shared/agents/AgentApplicationPage";
+import AgentApplicationPage from "./shared/agent/AgentApplicationPage";
 import { AdminAgentDetails, AdminListingDetails } from "./components/admin/shared/DetailsView";
 import AuthLogin from "./auth/AuthLogin";
 import BuyerProfile from "./pages/discovery/Profile";
