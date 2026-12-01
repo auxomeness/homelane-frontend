@@ -104,7 +104,10 @@
 .discovery-home__section-heading { display:flex; align-items:center; justify-content:space-between; margin:1.7rem 0 1rem; }
 .discovery-home__section-heading h2 { margin:0; font-size:1.35rem; }
 .property-details-page { max-width:1280px!important; }
-.property-details-back { display:inline-flex; align-items:center; gap:.5rem; margin-bottom:1.4rem; color:#51438c; font-weight:700; text-decoration:none; }
+.property-details-navigation { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.4rem; }
+.property-details-back { display:inline-flex; align-items:center; gap:.5rem; color:#51438c; font-weight:700; text-decoration:none; }
+.property-details-saved { color:#51438c; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.property-details-saved:hover { color:#30245e; }
 .property-details-title { display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.2rem; }
 .property-details-title h1 { margin:.35rem 0; font-size:clamp(1.8rem,4vw,3rem); letter-spacing:-.045em; }
 .property-details-title p { margin:0; color:#747181; }
