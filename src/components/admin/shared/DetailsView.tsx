@@ -205,15 +205,24 @@ export function AdminListingDetails() {
         <AdminNavigation />
         <div className="admin-page-content listing-details-body">
             <Link className="listing-details-back" to="/admin/listing-reviews"><ArrowLeft size={16} /><span>Back to listing reviews</span></Link>
-            <header className="list-details-header"><h1>Listing details</h1><p>Review the property facts, submitter, and submitted location.</p></header>
+            <header className="list-details-header">
+                <h1>Listing details</h1>
+                <p>Review the property facts, submitter, and submitted location.</p>
+            </header>
+
             {error && <p className="account-login-error" role="alert">{error}</p>}
+
             {message && <p className="listing-review-result" role="status">{message}</p>}
+
             {loading ? <p className="listing-details-empty" role="status">Loading listing...</p> :
-              !listing ? error ? null : <p className="listing-details-empty">Listing not found.</p> : <>
+              !listing ? error ? null : <p className="listing-details-empty">Listing not found.</p> : 
+              
+              <>
                 <div className="listing-details-title">
                     <h2>{listing.title}</h2>
                     <span className={'listing-details-status listing-details-status--' + listing.status}>{listing.status}</span>
                 </div>
+
                 <div className="listing-details-grid">
                     <section className="listing-property-card">
                         <div className="listing-property-photo">
@@ -221,13 +230,16 @@ export function AdminListingDetails() {
                         </div>
                         <strong className="listing-property-price">PHP {listing.price.toLocaleString('en-PH')}</strong>
                         <p className="listing-property-location">{listing.location}</p>
+
                         <div className="listing-property-facts">
                             {listing.propertyType}
                             {listing.bedrooms !== null && ' / ' + listing.bedrooms + ' bedrooms'}
                             {listing.bathrooms !== null && ' / ' + listing.bathrooms + ' bathrooms'}
                             {listing.floorArea !== null && ' / ' + listing.floorArea + ' m2'}
                         </div>
+
                         <p>{listing.description}</p>
+
                         {listing.photos.length > 1 && <p>{listing.photos.length} photos submitted</p>}
                     </section>
                     <div className="listing-details-side">
@@ -243,8 +255,10 @@ export function AdminListingDetails() {
                             <h3>Location</h3>
                             <span className="listing-details-label">Submitted location</span>
                             <p>{listing.location}</p>
-                            <p>Latitude {listing.latitude}, longitude {listing.longitude}</p>
-                            <Link to={'/admin/map?selected=' + encodeURIComponent(listing.id)}>Inspect or adjust pin on map</Link>
+
+                            <Link 
+                                className="listing-details-link"
+                                to={'/admin/map?selected=' + encodeURIComponent(listing.id)}>Inspect or adjust pin on map</Link>
                         </section>
                         <section className="listing-details-card">
                             <h3>Record decision</h3>

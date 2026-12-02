@@ -971,6 +971,10 @@
     box-shadow: 0 2px 3px rgba(31, 38, 135, .06);
 }
 
+.listing-property-card p {
+    margin-top: 1rem;
+}
+
 .listing-property-photo {
     display: grid;
     place-items: center;
@@ -1054,6 +1058,11 @@
     margin-bottom: .4rem;
     color: #526077;
     font-size: .75rem;
+}
+
+.listing-details-link {
+    margin-top: 0.5rem;
+    color: #526077;
 }
 
 .listing-details-card > p:not(.listing-decision-copy) {
