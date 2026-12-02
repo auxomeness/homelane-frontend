@@ -3,9 +3,9 @@ import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import { ArrowLeft, BadgeCheck, BedDouble, Bath, Maximize2, MessageCircle, CalendarDays, Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { getPublicListing, type PropertyListing } from '../../shared/maps/listingsApi.js';
-import { bookBuyerAppointment, createBuyerInquiry, getBuyerSlots, getBuyerToken, getSavedListings, saveListing, unsaveListing, type ViewingSlot } from '../../components/discovery/buyerApi.js';
-import { getGuestSavedIds, toggleGuestSaved } from '../../components/discovery/guestSaved.js';
-import StateMessage from '../../components/discovery/shared/StateMessage.js';
+import { bookBuyerAppointment, createBuyerInquiry, getBuyerSlots, getBuyerToken, getSavedListings, saveListing, unsaveListing, type ViewingSlot } from '../../components/buyer/buyerApi.js';
+import { getGuestSavedIds, toggleGuestSaved } from '../../components/buyer/guestSaved.js';
+import StateMessage from '../../components/buyer/shared/StateMessage.js';
 
 const price = (value: number) => `₱ ${Number(value).toLocaleString('en-PH')}`;
 const dateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;

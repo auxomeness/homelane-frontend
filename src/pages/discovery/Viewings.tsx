@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import type { Property, ViewingRequest } from '../../components/discovery/types.js';
-import { formatPeso, getProperty } from '../../components/discovery/utils.js';
-import Icon from '../../components/discovery/shared/Icon.js';
-import StateMessage from '../../components/discovery/shared/StateMessage.js';
-import { getBuyerAppointments, type BuyerAppointment } from '../../components/discovery/buyerApi.js';
+import type { Property, ViewingRequest } from '../../components/buyer/types.js';
+import { formatPeso, getProperty } from '../../components/buyer/utils.js';
+import Icon from '../../components/buyer/shared/Icon.js';
+import StateMessage from '../../components/buyer/shared/StateMessage.js';
+import { getBuyerAppointments, type BuyerAppointment } from '../../components/buyer/buyerApi.js';
 import { getPublicListings } from '../../shared/maps/listingsApi.js';
 
 const formatDate = (value: string) => new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'short' }).format(new Date(value));

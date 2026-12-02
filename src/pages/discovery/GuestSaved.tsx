@@ -3,8 +3,8 @@ import { Link, useNavigate } from 'react-router';
 import { Bath, BedDouble, Home, MapPin, Maximize2, Search } from 'lucide-react';
 import { getPublicListings, type PropertyListing } from '../../shared/maps/listingsApi.js';
 import PriceRangeSelect from '../../shared/maps/PriceRangeSelect.js';
-import { getBuyerToken } from '../../components/discovery/buyerApi.js';
-import { getGuestSavedIds } from '../../components/discovery/guestSaved.js';
+import { getBuyerToken } from '../../components/buyer/buyerApi.js';
+import { getGuestSavedIds } from '../../components/buyer/guestSaved.js';
 import '../../shared/maps/fullscreenMap.css';
 import '../../shared/maps/visitor.css';
 

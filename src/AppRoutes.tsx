@@ -10,7 +10,7 @@ import AgentListings from "./pages/agent/listings/AgentListings";
 import AgentAddListing from "./pages/agent/add-listing/AgentAddListing";
 import AgentListingDetails from "./pages/agent/listing-details/AgentListingDetails";
 import AgentWorkspacePage from "./pages/agent/workspace/AgentWorkspacePage";
-import DiscoveryApp, { DiscoveryIndexRedirect } from "./components/discovery/DiscoveryApp";
+import DiscoveryApp, { DiscoveryIndexRedirect } from "./components/buyer/DiscoveryApp";
 import Messages from "./pages/discovery/Messages";
 import Notifications from "./pages/discovery/Notifications";
 import Viewings from "./pages/discovery/Viewings";

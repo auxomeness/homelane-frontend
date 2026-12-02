@@ -1,8 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { getGuestSavedIds, clearGuestSaved } from '../../components/discovery/guestSaved.js';
-import { clearBuyerSession, getBuyerProfile, getSavedListings, saveListing, updateBuyerProfile, unsaveListing, type BuyerProfile, type SavedListing } from '../../components/discovery/buyerApi.js';
-import StateMessage from '../../components/discovery/shared/StateMessage.js';
+import { getGuestSavedIds, clearGuestSaved } from '../../components/buyer/guestSaved.js';
+import { clearBuyerSession, getBuyerProfile, getSavedListings, saveListing, updateBuyerProfile, unsaveListing, type BuyerProfile, type SavedListing } from '../../components/buyer/buyerApi.js';
+import StateMessage from '../../components/buyer/shared/StateMessage.js';
 
 export default function Profile() {
   const navigate = useNavigate();

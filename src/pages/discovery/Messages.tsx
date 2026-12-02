@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import Button from '../../components/button.js';
 import { getPublicListings, type PropertyListing } from '../../shared/maps/listingsApi.js';
-import { getBuyerInquiries, getBuyerMessages, getBuyerMessagesAfter, getBuyerProfile, markBuyerInquiryRead, respondToBuyerOffer, sendBuyerMessage, subscribeToBuyerChatEvents, type BuyerMessage } from '../../components/discovery/buyerApi.js';
-import type { ChatMessage, Conversation, OfferStatus, Property } from '../../components/discovery/types.js';
-import StateMessage from '../../components/discovery/shared/StateMessage.js';
-import useDiscoveryNavigate from '../../components/discovery/shared/useDiscoveryNavigate.js';
+import { getBuyerInquiries, getBuyerMessages, getBuyerMessagesAfter, getBuyerProfile, markBuyerInquiryRead, respondToBuyerOffer, sendBuyerMessage, subscribeToBuyerChatEvents, type BuyerMessage } from '../../components/buyer/buyerApi.js';
+import type { ChatMessage, Conversation, OfferStatus, Property } from '../../components/buyer/types.js';
+import StateMessage from '../../components/buyer/shared/StateMessage.js';
+import useDiscoveryNavigate from '../../components/buyer/shared/useDiscoveryNavigate.js';
 import ConversationList from './messages/ConversationList.js';
 import ConversationView from './messages/ConversationView.js';
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { ArrowUpRight, BedDouble, Building2, MapPin, Menu, Search, Sparkles, X } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { getPublicListings, type PropertyListing } from '../shared/maps/listingsApi.js';
-import { getBuyerToken } from '../components/discovery/buyerApi.js';
+import { getBuyerToken } from '../components/buyer/buyerApi.js';
 import './landingPage.css';
 
 const categories = [

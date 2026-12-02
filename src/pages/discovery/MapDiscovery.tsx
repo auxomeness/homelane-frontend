@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import Button from '../../components/button.js';
-import type { Property } from '../../components/discovery/types.js';
-import { areas, bedroomOptions, formatMillions, getProperty, priceRanges, propertyTypes } from '../../components/discovery/utils.js';
-import FilterChips, { type AppliedFilter } from '../../components/discovery/shared/FilterChips.js';
-import Icon from '../../components/discovery/shared/Icon.js';
-import MapPlaceholder from '../../components/discovery/shared/MapPlaceholder.js';
-import StateMessage from '../../components/discovery/shared/StateMessage.js';
+import type { Property } from '../../components/buyer/types.js';
+import { areas, bedroomOptions, formatMillions, getProperty, priceRanges, propertyTypes } from '../../components/buyer/utils.js';
+import FilterChips, { type AppliedFilter } from '../../components/buyer/shared/FilterChips.js';
+import Icon from '../../components/buyer/shared/Icon.js';
+import MapPlaceholder from '../../components/buyer/shared/MapPlaceholder.js';
+import StateMessage from '../../components/buyer/shared/StateMessage.js';
 
 interface Filters {
   area: string;

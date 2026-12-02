@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowLeft, House, Send } from 'lucide-react';
-import type { ChatMessage, Conversation, Property } from '../../../components/discovery/types.js';
-import { getProperty } from '../../../components/discovery/utils.js';
-import OfferCard from '../../../components/discovery/shared/OfferCard.js';
+import type { ChatMessage, Conversation, Property } from '../../../components/buyer/types.js';
+import { getProperty } from '../../../components/buyer/utils.js';
+import OfferCard from '../../../components/buyer/shared/OfferCard.js';
 
 interface ConversationViewProps {
   conversation: Conversation;

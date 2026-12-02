@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import type { NotificationCategory, NotificationItem, OfferSummary, Property } from '../../components/discovery/types.js';
-import { formatPeso, getProperty, notificationCategories } from '../../components/discovery/utils.js';
-import Icon, { type IconName } from '../../components/discovery/shared/Icon.js';
-import StateMessage from '../../components/discovery/shared/StateMessage.js';
-import useDiscoveryNavigate from '../../components/discovery/shared/useDiscoveryNavigate.js';
-import { getBuyerNotifications, getBuyerOffers, markAllBuyerNotificationsRead, markBuyerNotificationRead, type AccountNotification, type BuyerOffer } from '../../components/discovery/buyerApi.js';
+import type { NotificationCategory, NotificationItem, OfferSummary, Property } from '../../components/buyer/types.js';
+import { formatPeso, getProperty, notificationCategories } from '../../components/buyer/utils.js';
+import Icon, { type IconName } from '../../components/buyer/shared/Icon.js';
+import StateMessage from '../../components/buyer/shared/StateMessage.js';
+import useDiscoveryNavigate from '../../components/buyer/shared/useDiscoveryNavigate.js';
+import { getBuyerNotifications, getBuyerOffers, markAllBuyerNotificationsRead, markBuyerNotificationRead, type AccountNotification, type BuyerOffer } from '../../components/buyer/buyerApi.js';
 import { getPublicListings } from '../../shared/maps/listingsApi.js';
 
 const categoryIcon: Record<NotificationCategory, IconName> = {
