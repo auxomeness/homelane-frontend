@@ -35,17 +35,27 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className="admin-stat">
-                    <StatCard label={'Pending agent reviews'} value={dashboard?.counts.pendingAgentApplications ?? (error ? '—' : '…')} href={'agent-reviews'} icon={User}/>
-                    <StatCard label={'Pending listing reviews'} value={dashboard?.counts.pendingListings ?? (error ? '—' : '…')} href={'listing-reviews?status=pending'} icon={ListCheck}/>
+                    <StatCard 
+                        label={'Pending agent reviews'} 
+                        value={dashboard?.counts.pendingAgentApplications ?? (error ? '—' : '…')} 
+                        href={'agent-reviews'} 
+                        icon={User}/>
+                    <StatCard 
+                        label={'Pending listing reviews'} 
+                        value={dashboard?.counts.pendingListings ?? (error ? '—' : '…')} 
+                        href={'listing-reviews?status=pending'} 
+                        icon={ListCheck}/>
                 </div>
 
                 {error && <p className="review-empty" role="alert">{error}</p>}
+
                 <article id='admin-reviews-container'>
                     <section className='admin-reviews'>
                         <div>
                             <h2>Recent pending agent reviews</h2>
 
                             {!dashboard && !error && <p className="review-empty" role="status">Loading agent reviews…</p>}
+
                             {dashboard?.recent.agentApplications.map((agent) => (
                                 <Link 
                                     key={agent.id}
@@ -73,8 +83,16 @@ export default function AdminDashboard() {
                             {!dashboard && !error && <p className="review-empty" role="status">Loading listing reviews…</p>}
                             {dashboard?.recent.listings.map((list) => (
 
-                                <Link key={list.id} to={'/admin/listing-reviews/' + list.id} className='card-list'>
-                                <ListGrid image={list.propertyType.slice(0, 1)} name={list.title} title={list.propertyType} location={list.location} status={list.status}/>
+                                <Link 
+                                    key={list.id} 
+                                    to={'/admin/listing-reviews/' + list.id} 
+                                    className='card-list'>
+                                <ListGrid 
+                                    image={list.propertyType.slice(0, 1)} 
+                                    name={list.title} 
+                                    title={list.propertyType} 
+                                    location={list.location} 
+                                    status={list.status}/>
                                 </Link>
 
                             ))}

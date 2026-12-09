@@ -60,36 +60,88 @@ export default function AdminListingReview() {
         <Link to={'/admin/map' + (params.size ? '?' + params : '')}>Map</Link>
         <Link className="listing-review-actions__primary" to="/admin/add-listing">+ Add listing</Link>
       </div>
+
       <div className="listing-filter">
-        <label>Status <select value={queueStatus} onChange={(event) => updateFilter('status', event.target.value)}>
-          <option value="all">All</option><option value="pending">Pending</option><option value="active">Active</option>
-          <option value="rejected">Rejected</option><option value="draft">Draft</option>
-        </select></label>
-        <label>Search <input value={searchQuery} maxLength={100} onChange={(event) => updateFilter('q', event.target.value)} placeholder="Title or location" /></label>
+        <label>
+          Status 
+          <select 
+            value={queueStatus} 
+            onChange={(event) => updateFilter('status', event.target.value)}>
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="active">Active</option>
+          <option value="rejected">Rejected</option>
+          <option value="draft">Draft</option>
+        </select>
+        </label>
+
+        <label>Search 
+          <input 
+            value={searchQuery} 
+            maxLength={100} 
+            onChange={(event) => updateFilter('q', event.target.value)} 
+            placeholder="Title or location" />
+        </label>
       </div>
+
       {message && <p className="listing-review-result" role="status">{message}</p>}
 
-      {error && <p className="account-login-error" role="alert">{error} <button type="button" onClick={() => setRefreshKey((value) => value + 1)}>Retry</button></p>}
+      {error && 
+      <p className="account-login-error" role="alert">{error} 
+        <button 
+          type="button" 
+          onClick={() => setRefreshKey((value) => value + 1)}>
+            Retry
+        </button>
+      </p>}
 
       <section className="review-grid-container">
-        <header className="review-grid-container-header"><div><h2>Review queue</h2><p>Select a listing to view its details and record a decision.</p></div>
+        <header className="review-grid-container-header">
+          <div>
+            <h2>Review queue</h2>
+            <p>Select a listing to view its details and record a decision.</p>
+          </div>
+
         <span>{queue ? `${queue.total} listings` : loading ? 'Loading…' : 'Unavailable'}</span>
         </header>
 
         <header className="review-grid-container-labels"><span>Listing</span>
-        <span>Location</span>
-        <span>Price</span>
-        <span>Status</span></header>
+          <span>Location</span>
+          <span>Price</span>
+          <span>Status</span>
+        </header>
+
         {loading ? <p className="review-empty" role="status">Loading listings…</p> : error ? null :
-          queue?.listings.length ? queue.listings.map((listing) => <ListReviewGrid
-            key={listing.id} id={listing.id} image={listing.photos[0] ?? ''} title={listing.title}
-            location={listing.location} intPrice={listing.price} status={listing.status}
-          />) : <p className="review-empty">No listings match these filters.</p>}
+          queue?.listings.length ? queue.listings.map((listing) => 
+          <ListReviewGrid
+            key={listing.id} 
+            id={listing.id} 
+            image={listing.photos[0] ?? ''} 
+            title={listing.title}
+            location={listing.location} 
+            intPrice={listing.price} 
+            status={listing.status}
+          />) : 
+          <p className="review-empty">No listings match these filters.</p>}
+
         {queue && pageCount > 1 && <nav className="listing-queue-pages" aria-label="Listing pages">
-          <button type="button" disabled={page <= 1} onClick={() => updatePage(String(page - 1))}>Previous</button>
+
+          <button 
+            type="button" 
+            disabled={page <= 1} 
+            onClick={() => updatePage(String(page - 1))}>
+              Previous
+          </button>
+
           <span>Page {page} of {pageCount}</span>
-          <button type="button" disabled={page >= pageCount} onClick={() => updatePage(String(page + 1))}>Next</button>
+          <button 
+            type="button" 
+            disabled={page >= pageCount} 
+            onClick={() => updatePage(String(page + 1))}>
+              Next
+          </button>
         </nav>}
+        
       </section>
     </main>
   </div>;

@@ -19,8 +19,22 @@
     flex-wrap: wrap;
 }
 
-.listing-filter label { display: flex; align-items: center; gap: .5rem; color: #575656; font-size: .85rem; }
-.listing-filter input, .listing-filter select { min-height: 2.5rem; padding: .5rem .7rem; border: 1px solid #ded9e7; border-radius: .5rem; background: #fff; font: inherit; }
+.listing-filter label { 
+    display: flex; 
+    align-items: center; 
+    gap: .5rem; 
+    color: #575656; 
+    font-size: .85rem; 
+}
+
+.listing-filter input, .listing-filter select { 
+    min-height: 2.5rem; 
+    padding: .5rem .7rem; 
+    border: 1px solid #ded9e7; 
+    border-radius: .5rem; 
+    background: #fff; 
+    font: inherit; 
+}
 
 .review-grid-container {
     margin: 2rem 0;
