@@ -65,12 +65,12 @@ export default function LandingPage() {
         <nav className={`landing-nav__links${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
           <a href="#how-it-works" onClick={() => setMenuOpen(false)}>How it works</a>
           <Link to="/agent" onClick={() => setMenuOpen(false)}>For agents</Link>
+          <Link className="landing-nav__browse" to="/visitor" onClick={() => setMenuOpen(false)}>Browse homes</Link>
           <Link className="landing-nav__mobile-cta" to="/visitor">Browse homes</Link>
         </nav>
         <div className="landing-nav__actions">
           <Link className="landing-nav__sign-in" to="/auth/login?mode=signup">Sign up</Link>
           <Link className="landing-nav__sign-in" to="/auth/login">Sign in</Link>
-          <Link className="landing-nav__browse" to="/visitor">Browse homes</Link>
         </div>
         <button className="landing-nav__menu" type="button" aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}>
           {menuOpen ? <X /> : <Menu />}
