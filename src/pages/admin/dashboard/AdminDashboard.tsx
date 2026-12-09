@@ -62,7 +62,7 @@ export default function AdminDashboard() {
                                     to={'/admin/agent-reviews/' + agent.id}
                                     className='card-list'>
                                 <AgentGrid 
-                                    image={ agent.fullName.slice(0, 1) }
+                                    image={ agent.fullName.slice(0, 0) }
                                     name={ agent.fullName }
                                     title={ agent.licenseNumber }
                                     location={ agent.city }
@@ -88,7 +88,7 @@ export default function AdminDashboard() {
                                     to={'/admin/listing-reviews/' + list.id} 
                                     className='card-list'>
                                 <ListGrid 
-                                    image={list.propertyType.slice(0, 1)} 
+                                    image={list.propertyType.slice(0, 0)} 
                                     name={list.title} 
                                     title={list.propertyType} 
                                     location={list.location} 
